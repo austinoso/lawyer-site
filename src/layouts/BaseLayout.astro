@@ -4,12 +4,21 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
 }
 
 const {
   title,
-  description = "Aggressive personal injury attorneys serving the Central Valley. Valle & Associates fights for maximum compensation in car accidents, slip & fall, and workers' comp cases in Modesto, Tracy, Stockton, and Manteca.",
+  description = "A demo personal injury law firm site designed & built by Austin Osorio. View more of my work at austino.dev",
+  ogImage = "/og-image.jpg",
+  canonicalPath,
 } = Astro.props;
+
+const siteUrl = "https://valle-law.demo.austino.dev";
+const canonicalUrl = canonicalPath
+  ? `${siteUrl}${canonicalPath}`
+  : Astro.url.href;
 ---
 
 <!doctype html>
@@ -18,7 +27,28 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content="Austin Osorio — austino.dev" />
     <title>{title}</title>
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+    <meta
+      property="og:site_name"
+      content="Valle & Associates — Demo by austino.dev"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +57,11 @@ const {
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
-  <body class="bg-navy text-body font-body antialiased overflow-x-hidden selection:bg-gold selection:text-navy">
+  <body
+    class="bg-navy text-body font-body antialiased overflow-x-hidden selection:bg-gold selection:text-navy"
+  >
     <slot />
 
     <script>

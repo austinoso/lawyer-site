@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /
+
+# This is a demo site by Austin Osorio — austino.dev
+# Crawling is blocked intentionally.
+# See the live portfolio at https://austino.dev

@@ -1,0 +1,128 @@
+---
+interface Props {
+  variant?: "sidebar" | "section";
+}
+const { variant = "section" } = Astro.props;
+const isSidebar = variant === "sidebar";
+---
+
+<div
+  class:list={[
+    "bg-navy-surface border border-white/6 p-8",
+    isSidebar && "sticky top-28",
+    !isSidebar && "max-w-xl",
+  ]}
+>
+  <div class="mb-6">
+    <h3 class="font-heading text-xl font-medium text-heading mb-1">
+      {isSidebar ? "Free Case Review" : "Get Your Free Consultation"}
+    </h3>
+    <p class="text-sm text-muted">
+      Confidential consultations available in English and Spanish. No fees unless we win.
+    </p>
+  </div>
+
+  <form class="flex flex-col gap-4" action="#" method="POST">
+    <div>
+      <label
+        for={`name-${variant}`}
+        class="block text-xs font-semibold tracking-[0.06em] uppercase text-muted mb-1.5"
+        >Full Name</label
+      >
+      <input
+        type="text"
+        id={`name-${variant}`}
+        name="name"
+        placeholder="Your full name"
+        required
+        class="w-full px-3.5 py-3 bg-navy border border-white/6 text-sm text-heading font-body outline-none transition-all duration-200 focus:border-gold focus:shadow-[0_0_0_3px_rgba(196,162,101,0.08)] placeholder:text-muted/50"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label
+          for={`phone-${variant}`}
+          class="block text-xs font-semibold tracking-[0.06em] uppercase text-muted mb-1.5"
+          >Phone</label
+        >
+        <input
+          type="tel"
+          id={`phone-${variant}`}
+          name="phone"
+          placeholder="(209) 555-0000"
+          required
+          class="w-full px-3.5 py-3 bg-navy border border-white/6 text-sm text-heading font-body outline-none transition-all duration-200 focus:border-gold focus:shadow-[0_0_0_3px_rgba(196,162,101,0.08)] placeholder:text-muted/50"
+        />
+      </div>
+      <div>
+        <label
+          for={`email-${variant}`}
+          class="block text-xs font-semibold tracking-[0.06em] uppercase text-muted mb-1.5"
+          >Email</label
+        >
+        <input
+          type="email"
+          id={`email-${variant}`}
+          name="email"
+          placeholder="you@email.com"
+          class="w-full px-3.5 py-3 bg-navy border border-white/6 text-sm text-heading font-body outline-none transition-all duration-200 focus:border-gold focus:shadow-[0_0_0_3px_rgba(196,162,101,0.08)] placeholder:text-muted/50"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label
+        for={`case-${variant}`}
+        class="block text-xs font-semibold tracking-[0.06em] uppercase text-muted mb-1.5"
+        >Case Type</label
+      >
+      <select
+        id={`case-${variant}`}
+        name="case-type"
+        class="w-full px-3.5 py-3 bg-navy border border-white/6 text-sm text-heading font-body outline-none transition-all duration-200 focus:border-gold focus:shadow-[0_0_0_3px_rgba(196,162,101,0.08)] appearance-none bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M1%201L5%205L9%201%22%20stroke%3D%22%236E7F96%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-position-[right_14px_center] pr-10"
+      >
+        <option value="" disabled selected>Select your case type</option>
+        <option value="auto">Car / Truck Accident</option>
+        <option value="slip-fall">Slip & Fall / Premises Liability</option>
+        <option value="workers-comp">Workers' Compensation</option>
+        <option value="wrongful-death">Wrongful Death</option>
+        <option value="other">Other Injury</option>
+      </select>
+    </div>
+
+    <div>
+      <label
+        for={`msg-${variant}`}
+        class="block text-xs font-semibold tracking-[0.06em] uppercase text-muted mb-1.5"
+        >Brief Case Description</label
+      >
+      <textarea
+        id={`msg-${variant}`}
+        name="message"
+        rows="3"
+        placeholder="Tell us briefly about your situation..."
+        class="w-full px-3.5 py-3 bg-navy border border-white/6 text-sm text-heading font-body outline-none transition-all duration-200 focus:border-gold focus:shadow-[0_0_0_3px_rgba(196,162,101,0.08)] placeholder:text-muted/50 resize-y min-h-20"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="flex items-center justify-center gap-2 w-full py-3.5 px-6 bg-gold text-navy-deep font-body text-sm font-bold tracking-wide uppercase cursor-pointer transition-all duration-200 mt-1 hover:bg-gold-light hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(196,162,101,0.3)] border-none"
+    >
+      Request Free Review
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+        ><path
+          d="M3 8H13M13 8L9 4M13 8L9 12"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path></svg
+      >
+    </button>
+
+    <p class="text-xs text-muted text-center">
+      Your information is protected by attorney-client privilege.
+    </p>
+  </form>
+</div>

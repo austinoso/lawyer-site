@@ -1,0 +1,76 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="flex flex-col gap-3">
+  {
+    items.map((item, i) => (
+      <div class="border border-white/6 overflow-hidden transition-colors duration-200 hover:border-white/10 bg-navy-surface">
+        <button
+          data-faq-trigger
+          aria-expanded="false"
+          aria-controls={`faq-${i}`}
+          class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer bg-transparent border-none group"
+        >
+          <span class="font-heading text-base font-medium text-heading group-hover:text-gold transition-colors duration-200">
+            {item.question}
+          </span>
+          <span class="flex items-center justify-center w-7 h-7 border border-white/8 bg-white/3 shrink-0 transition-transform duration-300 faq-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <>
+                <path
+                  d="M2 6H10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  class="text-muted"
+                />
+                <path
+                  d="M6 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  class="text-muted faq-vline transition-transform duration-300 origin-center"
+                />
+              </>
+            </svg>
+          </span>
+        </button>
+        <div
+          id={`faq-${i}`}
+          class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out"
+        >
+          <div class="overflow-hidden">
+            <div
+              class="px-6 pb-5 pt-0 text-sm text-body leading-relaxed max-w-[90%]"
+              set:html={item.answer}
+            />
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll("[data-faq-trigger]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const targetId = btn.getAttribute("aria-controls");
+      const content = document.getElementById(targetId!);
+      if (!content) return;
+
+      btn.setAttribute("aria-expanded", String(!expanded));
+      content.style.gridTemplateRows = expanded ? "0fr" : "1fr";
+
+      const icon = btn.querySelector(".faq-icon") as HTMLElement;
+      const vline = btn.querySelector(".faq-vline") as HTMLElement;
+      if (icon)
+        icon.style.transform = expanded ? "rotate(0deg)" : "rotate(45deg)";
+      if (vline) vline.style.transform = expanded ? "scaleY(1)" : "scaleY(0)";
+    });
+  });
+</script>

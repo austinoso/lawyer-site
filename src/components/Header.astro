@@ -1,0 +1,263 @@
+---
+// Header.astro — Transparent → blur on scroll, mobile hamburger
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-1000 h-20 transition-all duration-500"
+  id="site-header"
+>
+  <div
+    class="flex items-center justify-between h-full px-6 lg:px-10 max-w-360 mx-auto"
+  >
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center gap-2 text-heading no-underline relative z-10"
+    >
+      <span
+        class="font-heading text-2xl font-medium text-gold w-9.5 h-9.5 flex items-center justify-center border border-gold leading-none"
+        >V</span
+      >
+      <span class="font-heading text-lg font-medium tracking-wide"
+        >Valle <span class="italic text-gold">&amp;</span> Associates</span
+      >
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex" aria-label="Main navigation">
+      <ul class="flex items-center gap-1 list-none">
+        <li class="group relative">
+          <button
+            class="font-body text-sm font-medium text-muted px-4 py-2 flex items-center gap-1.5 bg-transparent border-none cursor-pointer transition-colors duration-200 hover:text-heading"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Practice Areas
+            <svg
+              class="w-2.5 h-1.5 transition-transform duration-200 group-hover:rotate-180"
+              viewBox="0 0 10 6"
+              fill="none"
+            >
+              <path
+                d="M1 1L5 5L9 1"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <div
+            class="absolute top-full left-1/2 -translate-x-1/2 translate-y-2 bg-navy-surface border border-gold/15 p-2 min-w-75 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
+          >
+            <a
+              href="/car-accidents"
+              class="block px-4 py-3 transition-colors duration-200 hover:bg-navy-elevated no-underline"
+            >
+              <span class="block text-sm font-semibold text-heading mb-0.5"
+                >Car Accidents</span
+              >
+              <span class="block text-xs text-muted"
+                >Auto collisions, truck accidents, rideshare</span
+              >
+            </a>
+            <a
+              href="#"
+              class="block px-4 py-3 transition-colors duration-200 hover:bg-navy-elevated no-underline"
+            >
+              <span class="block text-sm font-semibold text-heading mb-0.5"
+                >Slip &amp; Fall Injuries</span
+              >
+              <span class="block text-xs text-muted"
+                >Premises liability, negligent security</span
+              >
+            </a>
+            <a
+              href="#"
+              class="block px-4 py-3 transition-colors duration-200 hover:bg-navy-elevated no-underline"
+            >
+              <span class="block text-sm font-semibold text-heading mb-0.5"
+                >Workers&rsquo; Compensation</span
+              >
+              <span class="block text-xs text-muted"
+                >Workplace injuries, denied claims, appeals</span
+              >
+            </a>
+          </div>
+        </li>
+        <li>
+          <a
+            href="/#results"
+            class="font-body text-sm font-medium text-muted px-4 py-2 transition-colors duration-200 hover:text-heading no-underline"
+            >Results</a
+          >
+        </li>
+        <li>
+          <a
+            href="/#about"
+            class="font-body text-sm font-medium text-muted px-4 py-2 transition-colors duration-200 hover:text-heading no-underline"
+            >About</a
+          >
+        </li>
+        <li>
+          <a
+            href="/#contact"
+            class="font-body text-sm font-medium text-muted px-4 py-2 transition-colors duration-200 hover:text-heading no-underline"
+            >Contact</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-4">
+      <a
+        href="/#contact"
+        class="hidden lg:inline-block font-body text-xs font-semibold tracking-[0.08em] uppercase text-navy-deep bg-gold px-5 py-2.5 no-underline transition-all duration-200 hover:bg-gold-light hover:-translate-y-px hover:text-navy-deep"
+        >Free Consultation</a
+      >
+      <button
+        class="lg:hidden flex flex-col justify-center gap-1.5 w-8 h-8 bg-transparent border-none cursor-pointer p-1 relative z-10"
+        id="mobile-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span
+          class="block w-6 h-[1.5px] bg-heading transition-transform duration-500 origin-center toggle-line"
+        ></span>
+        <span
+          class="block w-6 h-[1.5px] bg-heading transition-transform duration-500 origin-center toggle-line"
+        ></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    class="lg:hidden fixed inset-0 bg-navy-deep z-999 pt-28 px-8 pb-8 opacity-0 invisible transition-all duration-500 mobile-menu"
+    id="mobile-menu"
+    aria-hidden="true"
+  >
+    <nav class="flex flex-col gap-1">
+      <span
+        class="font-body text-xs font-semibold tracking-[0.15em] uppercase text-gold mb-2 mobile-menu-item"
+        >Practice Areas</span
+      >
+      <a
+        href="/car-accidents"
+        class="font-heading text-3xl text-heading no-underline py-2 transition-colors duration-200 hover:text-gold mobile-menu-item"
+        >Car Accidents</a
+      >
+      <a
+        href="#"
+        class="font-heading text-3xl text-heading no-underline py-2 transition-colors duration-200 hover:text-gold mobile-menu-item"
+        >Slip &amp; Fall</a
+      >
+      <a
+        href="#"
+        class="font-heading text-3xl text-heading no-underline py-2 transition-colors duration-200 hover:text-gold mobile-menu-item"
+        >Workers&rsquo; Comp</a
+      >
+      <div class="w-8 h-px bg-gold/15 my-4 mobile-menu-item"></div>
+      <a
+        href="/#results"
+        class="font-heading text-3xl text-heading no-underline py-2 transition-colors duration-200 hover:text-gold mobile-menu-item"
+        >Results</a
+      >
+      <a
+        href="/#about"
+        class="font-heading text-3xl text-heading no-underline py-2 transition-colors duration-200 hover:text-gold mobile-menu-item"
+        >About</a
+      >
+      <a
+        href="/#contact"
+        class="font-heading text-2xl text-gold no-underline py-2 mt-4 transition-colors duration-200 hover:text-gold-light mobile-menu-item"
+        >Get Your Free Consultation</a
+      >
+    </nav>
+  </div>
+</header>
+
+<style is:global>
+  #site-header.scrolled {
+    background-color: rgba(11, 20, 32, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(201, 168, 78, 0.15);
+  }
+  .mobile-menu.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  /* Mobile menu stagger — links reveal sequentially */
+  .mobile-menu-item {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+  .mobile-menu.open .mobile-menu-item {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(1) {
+    transition-delay: 80ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(2) {
+    transition-delay: 130ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(3) {
+    transition-delay: 180ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(4) {
+    transition-delay: 230ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(5) {
+    transition-delay: 280ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(6) {
+    transition-delay: 330ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(7) {
+    transition-delay: 380ms;
+  }
+  .mobile-menu.open .mobile-menu-item:nth-child(8) {
+    transition-delay: 430ms;
+  }
+  #mobile-toggle.active .toggle-line:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  #mobile-toggle.active .toggle-line:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header");
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.scrollY > 50) header?.classList.add("scrolled");
+      else header?.classList.remove("scrolled");
+    },
+    { passive: true },
+  );
+
+  const toggle = document.getElementById("mobile-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.contains("open");
+    toggle.classList.toggle("active");
+    menu?.classList.toggle("open");
+    menu?.setAttribute("aria-hidden", isOpen ? "true" : "false");
+    toggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    document.body.style.overflow = isOpen ? "" : "hidden";
+  });
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      toggle?.classList.remove("active");
+      menu?.classList.remove("open");
+      menu?.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    });
+  });
+</script>

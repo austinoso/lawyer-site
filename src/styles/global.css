@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Brand Foundation — Ruler-Caregiver ===
+     Trust through authority. Warmth through craftsmanship.
+     60% dark navy | 30% warm neutrals | 10% burnished gold */
+
+  /* DARK LAYERS — 6pt lightness steps for visible hierarchy */
+  --color-navy-deep: #0B1120;    /* L~7%  — Hero, contact, footer */
+  --color-navy: #111B2E;         /* L~12% — Primary section backgrounds */
+  --color-navy-surface: #182740; /* L~18% — Card surfaces — warmed navy */
+  --color-navy-elevated: #1F3150;/* L~23% — Hover/active — warmed navy */
+
+  /* BURNISHED GOLD — strategic 10% accent */
+  --color-gold: #C9A84E;         /* Primary accent — CTAs, labels */
+  --color-gold-light: #D4BA72;   /* Hover, soft highlights */
+  --color-gold-dark: #96792F;    /* Accent on light backgrounds */
+
+  /* WARM IVORY — one deliberate moment of relief */
+  --color-cream: #F8F4EB;        /* Results section background */
+
+  /* TEXT ON DARK — warm, layered hierarchy */
+  --color-heading: #EDE6D8;      /* Warm parchment white */
+  --color-body: #B5ADA0;         /* Readable warm gray */
+  --color-muted: #7E8FA3;        /* Cool blue-gray — AA on navy bgs */
+
+  /* TEXT ON LIGHT — cream section only */
+  --color-dark-text: #1E1A14;    /* Near-black with warmth */
+  --color-dark-muted: #6D665C;   /* Warm medium gray — AA on cream */
+
+  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Scroll-reveal — opacity only, no vertical movement. Authority is present, not arriving. */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.reveal.visible { opacity: 1; }
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+/* === Micro-interaction polish === */
+
+/* Enhanced form focus states — expanding gold glow */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 0 0 3px rgba(201, 168, 78, 0.08), 0 0 0 1px rgba(201, 168, 78, 0.2) !important;
+  transition: border-color 0.2s ease, box-shadow 0.3s ease !important;
+}
+
+/* Form labels — subtle upward shift on sibling focus */
+label {
+  transition: color 0.2s ease;
+}
+input:focus ~ label,
+textarea:focus ~ label {
+  color: var(--color-gold);
+}
+
+/* Header dropdown — slight fade + slide instead of instant */
+[class*="group-hover\\:opacity-100"] {
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease !important;
+}
+
+/* Practice area card border-top gold wash — animate from left */
+[class*="border-t-gold"] {
+  background-image: linear-gradient(to right, transparent, transparent);
+  background-size: 0% 2px;
+  background-position: left top;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s ease, border-color 0.5s ease, background-color 0.5s ease !important;
+}
+[class*="border-t-gold"]:hover {
+  background-size: 100% 2px;
+}
+
+/* Smooth FAQ panel transitions */
+[id^="faq-"] {
+  transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(-15%, 5%); }
+  70% { transform: translate(7%, 10%); }
+  90% { transform: translate(-10%, 15%); }
+}

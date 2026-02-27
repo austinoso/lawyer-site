@@ -1,0 +1,509 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import ContactForm from "../components/ContactForm.astro";
+import FAQ from "../components/FAQ.astro";
+import Footer from "../components/Footer.astro";
+import MobileActionBar from "../components/MobileActionBar.astro";
+
+const faqItems = [
+  {
+    question: "What should I do immediately after a car accident?",
+    answer:
+      "First, seek medical attention — even if you feel fine, some injuries appear days later. Call 911 and file a police report. Document the scene with photos and exchange insurance information with the other driver. Do <strong>not</strong> admit fault or give recorded statements to the other driver's insurance company. Then call us for a free consultation.",
+  },
+  {
+    question: "How much is my car accident case worth?",
+    answer:
+      "Every case is different. The value depends on factors like the severity of your injuries, medical expenses, lost wages, pain and suffering, and the degree of the other party's fault. During your free consultation, we'll review the details and give you an honest assessment of your case's potential value.",
+  },
+  {
+    question: "What if the other driver doesn't have insurance?",
+    answer:
+      "You may still have options. Your own uninsured/underinsured motorist (UM/UIM) coverage can compensate you. We also investigate whether other parties share liability — employers, vehicle owners, or government entities responsible for road conditions.",
+  },
+  {
+    question: "How long does a car accident case take to resolve?",
+    answer:
+      "Simpler cases with clear liability may settle within <strong>3–6 months</strong>. More complex cases involving serious injuries, disputed fault, or litigation can take 12–24 months or longer. We prioritize getting you fair compensation, not a quick lowball settlement.",
+  },
+  {
+    question: "Will I have to go to court?",
+    answer:
+      "Most personal injury cases settle through negotiation before trial. However, we prepare every case as if it's going to trial — that's what gives us leverage at the negotiating table. If the insurance company won't offer fair compensation, we're fully prepared to take your case to a jury.",
+  },
+  {
+    question: "Do you handle cases outside the Central Valley?",
+    answer:
+      "While our office is in Modesto and we primarily serve Stanislaus, San Joaquin, and Merced counties, we handle personal injury cases filed throughout California. We can arrange virtual consultations for clients outside our immediate area.",
+  },
+];
+---
+
+<BaseLayout
+  title="Car Accident Attorneys | Valle & Associates Personal Injury Law"
+  description="Experienced car accident lawyers in Modesto, CA. Auto collisions, truck accidents & rideshare injuries. Serving Modesto, Tracy, Stockton & Manteca. Free consultation."
+>
+  <Header />
+
+  <main>
+    <!-- Hero Banner -->
+    <section
+      class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-navy-deep overflow-hidden"
+    >
+      <!-- Background image -->
+      <div class="absolute inset-0 opacity-[0.07]">
+        <img
+          src="/assests/AdobeStock_474460211_Preview.jpeg"
+          alt=""
+          class="w-full h-full object-cover"
+          aria-hidden="true"
+        />
+      </div>
+      <div
+        class="absolute inset-0 bg-linear-to-b from-navy-deep/50 via-navy-deep/80 to-navy-deep"
+      >
+      </div>
+
+      <div class="relative max-w-4xl mx-auto px-6 text-center">
+        <!-- Breadcrumb -->
+        <nav
+          aria-label="Breadcrumb"
+          class="flex items-center justify-center gap-2 text-xs text-muted mb-8"
+        >
+          <a
+            href="/"
+            class="text-muted no-underline hover:text-gold transition-colors"
+            >Home</a
+          >
+          <span class="text-muted/50">/</span>
+          <span class="text-gold">Car Accidents</span>
+        </nav>
+
+        <h1
+          class="font-heading text-4xl lg:text-5xl xl:text-6xl font-bold text-heading leading-tight mb-6 reveal"
+        >
+          Car Accident <span class="text-gold">Attorneys</span>
+        </h1>
+        <p
+          class="text-lg text-body leading-relaxed max-w-2xl mx-auto mb-10 reveal"
+        >
+          Injured in a car accident? Our experienced trial attorneys fight to get
+          you the maximum compensation for your injuries, lost wages, and pain
+          and suffering.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 reveal">
+          <a
+            href="#contact-sidebar"
+            class="inline-flex items-center gap-2 py-3.5 px-7 bg-gold text-navy-deep font-body text-sm font-bold tracking-wide uppercase no-underline transition-all duration-200 hover:bg-gold-light hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(196,162,101,0.3)]"
+          >
+            Free Consultation
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+              ><path
+                d="M3 8H13M13 8L9 4M13 8L9 12"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+          </a>
+          <a
+            href="tel:+12095550100"
+            class="inline-flex items-center gap-2 py-3.5 px-7 bg-transparent border border-white/12 text-heading font-body text-sm font-bold tracking-wide uppercase no-underline transition-all duration-200 hover:border-gold/40 hover:text-gold"
+          >
+            (209) 555-0100
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <section class="py-20 lg:py-28 bg-navy">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+          <!-- Article Column -->
+          <article class="lg:col-span-2">
+            <!-- Understanding Section -->
+            <div class="mb-16 reveal">
+              <h2
+                class="font-heading text-2xl lg:text-3xl font-bold text-heading mb-6"
+              >
+                Central Valley Car Accident Lawyers Who Fight for You
+              </h2>
+              <div
+                class="flex flex-col gap-4 text-body text-base leading-relaxed"
+              >
+                <p>
+                  Car accidents are one of the leading causes of injury in
+                  California's Central Valley. Between heavy commuter traffic on
+                  Highway 99, agricultural vehicles on rural roads, and
+                  congested city streets in Modesto and Stockton, the risk is
+                  real — and the consequences can be devastating.
+                </p>
+                <p>
+                  At Valle &amp; Associates, we've helped thousands of accident
+                  victims recover compensation for medical bills, lost income,
+                  vehicle damage, and the pain and disruption caused by someone
+                  else's negligence. We handle every aspect of your claim so you
+                  can focus on healing.
+                </p>
+                <p>
+                  Insurance companies have teams of adjusters and lawyers
+                  working to minimize your payout. You deserve someone in your
+                  corner who knows their tactics and won't back down. That's
+                  what we do.
+                </p>
+              </div>
+            </div>
+
+            <!-- Types of Cases -->
+            <div class="mb-16 reveal">
+              <h2
+                class="font-heading text-2xl lg:text-3xl font-bold text-heading mb-6"
+              >
+                Types of Car Accident Cases We Handle
+              </h2>
+              <p class="text-body text-base leading-relaxed mb-8">
+                We represent victims in a wide range of motor vehicle accident
+                cases throughout the Central Valley:
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Vehicle Accidents Card -->
+                <div
+                  class="bg-navy-surface border border-white/6 p-6 hover:border-gold/20 transition-colors duration-300"
+                >
+                  <div class="flex items-center gap-3 mb-4">
+                    <div
+                      class="w-9 h-9 bg-gold/8 border border-gold/20 flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-5 h-5 text-gold"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        ><path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0H18.75m-2.25 0H5.625m12.75 0v-3.375c0-.621-.504-1.125-1.125-1.125H5.25a2.25 2.25 0 01-2.25-2.25V6.375m16.5 7.875V6.375m0 0a2.25 2.25 0 00-2.25-2.25H6.75"
+                        ></path></svg
+                      >
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-heading">
+                      Vehicle Collisions
+                    </h3>
+                  </div>
+                  <ul class="flex flex-col gap-2 list-none p-0 m-0">
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Rear-end collisions
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> T-bone / intersection accidents
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Head-on collisions
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Multi-vehicle pileups
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Hit-and-run accidents
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Rideshare (Uber/Lyft) accidents
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Commercial & Specialty Card -->
+                <div
+                  class="bg-navy-surface border border-white/6 p-6 hover:border-gold/20 transition-colors duration-300"
+                >
+                  <div class="flex items-center gap-3 mb-4">
+                    <div
+                      class="w-9 h-9 bg-gold/8 border border-gold/20 flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-5 h-5 text-gold"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        ><path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                        ></path></svg
+                      >
+                    </div>
+                    <h3 class="font-heading text-lg font-semibold text-heading">
+                      Commercial & Specialty
+                    </h3>
+                  </div>
+                  <ul class="flex flex-col gap-2 list-none p-0 m-0">
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Semi-truck / 18-wheeler accidents
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Motorcycle accidents
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-body">
+                      <span class="text-gold mt-0.5">&#10003;</span> Pedestrian accidents
+                    </li>
+                  </ul>
+                  <div class="mt-4 pt-4 border-t border-white/6">
+                    <p class="text-xs text-muted leading-relaxed">
+                      <strong class="text-heading font-medium">Note:</strong> Commercial
+                      vehicle cases often involve multiple liable parties including
+                      trucking companies, contractors, and insurers. We investigate
+                      every angle to maximize your recovery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="mb-16 reveal">
+              <h2
+                class="font-heading text-2xl lg:text-3xl font-bold text-heading mb-6"
+              >
+                Our 5-Step Process
+              </h2>
+              <p class="text-body text-base leading-relaxed mb-8">
+                We've refined a clear, proven process to build the strongest
+                possible case for your recovery:
+              </p>
+
+              <div class="flex flex-col gap-0">
+                {
+                  [
+                    {
+                      num: "01",
+                      title: "Free Case Review",
+                      desc: "We review the details of your accident, assess liability, evaluate your injuries, and explain your legal options — all at no cost.",
+                    },
+                    {
+                      num: "02",
+                      title: "Investigation & Evidence",
+                      desc: "We gather police reports, medical records, witness statements, surveillance footage, and expert opinions to build an airtight case.",
+                    },
+                    {
+                      num: "03",
+                      title: "Insurance Negotiation",
+                      desc: "We handle all communication with insurance companies, counter lowball offers, and negotiate aggressively for maximum compensation.",
+                    },
+                    {
+                      num: "04",
+                      title: "Litigation if Needed",
+                      desc: "If the insurer won't offer a fair settlement, we file suit and prepare for trial. Our courtroom experience gives us real leverage.",
+                    },
+                    {
+                      num: "05",
+                      title: "Resolution & Recovery",
+                      desc: "Whether through settlement or verdict, we secure your compensation and help coordinate medical lien resolutions so you keep more of your award.",
+                    },
+                  ].map((step, i) => (
+                    <div class="flex gap-6 relative pb-10 last:pb-0">
+                      {/* Connector line */}
+                      {i < 4 && (
+                        <div class="absolute left-5.5 top-12 w-px h-[calc(100%-48px)] bg-linear-to-b from-gold/30 to-transparent" />
+                      )}
+                      <div class="shrink-0">
+                        <div class="w-11 h-11 bg-gold/8 border border-gold/30 flex items-center justify-center">
+                          <span class="text-xs font-bold text-gold tracking-wider">
+                            {step.num}
+                          </span>
+                        </div>
+                      </div>
+                      <div>
+                        <h3 class="font-heading text-lg font-semibold text-heading mb-1.5">
+                          {step.title}
+                        </h3>
+                        <p class="text-sm text-body leading-relaxed">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Central Valley Section -->
+            <div class="mb-16 reveal">
+              <h2
+                class="font-heading text-2xl lg:text-3xl font-bold text-heading mb-6"
+              >
+                Serving California's Central Valley
+              </h2>
+              <div
+                class="flex flex-col gap-4 text-body text-base leading-relaxed"
+              >
+                <p>
+                  The Central Valley sees some of the highest accident rates in
+                  California — from Highway 99 corridor collisions to
+                  agricultural vehicle incidents on rural roads. At Valle &amp;
+                  Associates, we know these roads and we know these communities
+                  because we live here too.
+                </p>
+                <p>
+                  We proudly serve injured clients in <strong
+                    class="text-heading font-medium"
+                    >Modesto, Tracy, Manteca, Stockton, Turlock, and Merced</strong
+                  >. Our bilingual team provides clear guidance in both English
+                  and Spanish, ensuring you always understand where your case
+                  stands and what to expect next.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="reveal">
+              <h2
+                class="font-heading text-2xl lg:text-3xl font-bold text-heading mb-6"
+              >
+                Frequently Asked Questions
+              </h2>
+              <FAQ items={faqItems} />
+            </div>
+
+            <!-- Schema Markup -->
+            <script
+              type="application/ld+json"
+              set:html={JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqItems.map((item) => ({
+                  "@type": "Question",
+                  name: item.question,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: item.answer.replace(/<[^>]*>/g, ""),
+                  },
+                })),
+              })}
+            />
+          </article>
+
+          <!-- Sidebar -->
+          <aside id="contact-sidebar" class="lg:col-span-1">
+            <div class="flex flex-col gap-6">
+              <ContactForm variant="sidebar" />
+
+              <!-- Trust Badges -->
+              <div class="bg-navy-surface border border-white/6 p-6">
+                <h4
+                  class="text-xs font-semibold tracking-[0.12em] uppercase text-heading mb-4"
+                >
+                  Why Choose Us
+                </h4>
+                <ul class="flex flex-col gap-3 list-none p-0 m-0">
+                  {
+                    [
+                      "17+ years personal injury focus",
+                      "$50M+ recovered for clients",
+                      "Bilingual (English & Spanish)",
+                      "No fees unless we win",
+                      "Free initial consultation",
+                    ].map((badge) => (
+                      <li class="flex items-start gap-2.5 text-sm text-muted">
+                        <svg
+                          class="w-4 h-4 text-gold mt-0.5 shrink-0"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                          />
+                        </svg>
+                        {badge}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+
+              <!-- CTA Card -->
+              <div
+                class="bg-linear-to-br from-gold/8 to-transparent border border-gold/20 p-6 text-center"
+              >
+                <p class="font-heading text-lg font-semibold text-heading mb-2">
+                  Injured? Call Now.
+                </p>
+                <p class="text-sm text-muted mb-4">
+                  Call our office directly for urgent injury matters.
+                </p>
+                <a
+                  href="tel:+12095550100"
+                  class="inline-flex items-center gap-2 py-3 px-6 bg-gold text-navy-deep font-body text-sm font-bold tracking-wide uppercase no-underline transition-all duration-200 hover:bg-gold-light hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(196,162,101,0.3)]"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    ><path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
+                    ></path></svg
+                  >
+                  (209) 555-0100
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-20 bg-navy-deep relative">
+      <div
+        class="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-gold/20 to-transparent"
+      >
+      </div>
+      <div class="max-w-3xl mx-auto px-6 text-center reveal">
+        <p
+          class="text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-4"
+        >
+          Take the First Step
+        </p>
+        <h2
+          class="font-heading text-3xl lg:text-4xl font-bold text-heading mb-4"
+        >
+          You Deserve Experienced Representation
+        </h2>
+        <p class="text-body text-base leading-relaxed mb-8 max-w-xl mx-auto">
+          Don't let the insurance company take advantage of you. Schedule a free
+          consultation and let us fight for the compensation you deserve.
+        </p>
+        <a
+          href="#contact-sidebar"
+          class="inline-flex items-center gap-2 py-4 px-8 bg-gold text-navy-deep font-body text-sm font-bold tracking-wide uppercase no-underline transition-all duration-200 hover:bg-gold-light hover:-translate-y-px hover:shadow-[0_4px_20px_rgba(196,162,101,0.3)]"
+        >
+          Request Your Free Consultation
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+            ><path
+              d="M3 8H13M13 8L9 4M13 8L9 12"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <MobileActionBar />
+</BaseLayout>
